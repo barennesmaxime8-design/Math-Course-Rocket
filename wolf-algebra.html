@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <title>Wolf Algebra — ROCKET UNBLOCKED</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="player-page">
+  <header class="playbar">
+    <a class="back" href="./">← All classes</a>
+    <div class="play-title"><span class="emoji" aria-hidden="true">🐺</span><h1>Wolf Algebra</h1></div>
+    <div class="play-actions">
+      <a class="ghost" href="https://ptaii-cmra7vlq.manus.game/" target="_blank" rel="noopener">New tab <span class="label">↗</span></a>
+      <button class="ghost" type="button" data-full>⛶ <span class="label">Fullscreen</span></button>
+    </div>
+  </header>
+  <main class="stage">
+    <iframe src="https://ptaii-cmra7vlq.manus.game/" title="Wolf Algebra game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+    <p class="stage-note">Wolf Algebra · keyboard, mouse or touch</p>
+  </main>
+  <script>
+    document.querySelector('[data-full]').addEventListener('click', () => {
+      const frame = document.querySelector('.stage iframe');
+      frame.requestFullscreen?.().catch(() => {});
+    });
+  </script>
+</body>
+</html>
