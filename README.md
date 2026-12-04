@@ -19,6 +19,12 @@ Das Projekt benötigt keinen Build-Schritt. In den Repository-Einstellungen unte
 ## Enthalten
 
 - Responsive, barrierebewusste Navigation
-- Kurskarten mit Suche und Themenfiltern
+- Spielkarten mit Suche und Kategoriefiltern
+- Spiele laufen in einem eingebetteten Player (iframe) — die Seite wird nie verlassen
 - Kleine interaktive Prozentrechnung-Übung
 - Reines HTML, CSS und JavaScript; keine Abhängigkeiten oder Build-Tools
+
+## Spiele
+
+Die Karten in `index.html` tragen `data-game` (iframe-URL) und `data-game-title`.
+Ein Klick öffnet den Player; `Esc` oder das ✕ schließt ihn wieder.
