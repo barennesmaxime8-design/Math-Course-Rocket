@@ -2,30 +2,130 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b16">
   <title>Fox Science — ROCKET UNBLOCKED</title>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="games.css">
 </head>
-<body class="player-page">
-  <header class="playbar">
+<body class="game-page">
+  <header class="gbar">
     <a class="back" href="./">← All classes</a>
-    <div class="play-title"><span class="emoji" aria-hidden="true">🦊</span><h1>Fox Science</h1></div>
-    <div class="play-actions">
-      <a class="ghost" href="https://d11jzht7mj96rr.cloudfront.net/" target="_blank" rel="noopener">New tab <span class="label">↗</span></a>
-      <button class="ghost" type="button" data-full>⛶ <span class="label">Fullscreen</span></button>
-    </div>
+    <h1><span aria-hidden="true">🦊</span> Fox Science</h1>
+    <div class="hud"><span>Moves <b id="moves">0</b></span><span>Pairs <b id="pairs">0/8</b></span></div>
   </header>
-  <main class="stage">
-    <iframe src="https://d11jzht7mj96rr.cloudfront.net/" title="Fox Science game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
-    <p class="stage-note">Fox Science · keyboard, mouse or touch</p>
+
+  <main class="board">
+    <div class="panel">
+      <div class="memory" id="grid"></div>
+      <p class="feedback" id="feedback" aria-live="polite">Find every pair.</p>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <p class="big" id="ov-title">🦊 Fox Science</p>
+        <p id="ov-text">Flip two cards at a time and match all eight science pairs. Fewer moves is better.</p>
+        <button class="btn-primary" id="start" type="button">▶ Start</button>
+      </div>
+    </div>
   </main>
+
   <script>
-    document.querySelector('[data-full]').addEventListener('click', () => {
-      const frame = document.querySelector('.stage iframe');
-      frame.requestFullscreen?.().catch(() => {});
-    });
+    const EMOJIS = ['🧪', '🔬', '🧬', '⚗️', '🧲', '💡', '🌡️', '🚀'];
+    const grid = document.querySelector('#grid');
+    const movesEl = document.querySelector('#moves');
+    const pairsEl = document.querySelector('#pairs');
+    const feedbackEl = document.querySelector('#feedback');
+    const overlay = document.querySelector('#overlay');
+    const ovTitle = document.querySelector('#ov-title');
+    const ovText = document.querySelector('#ov-text');
+    const startBtn = document.querySelector('#start');
+
+    let first = null;
+    let lock = false;
+    let moves = 0;
+    let pairs = 0;
+
+    function shuffle(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function build() {
+      first = null;
+      lock = false;
+      moves = 0;
+      pairs = 0;
+      movesEl.textContent = '0';
+      pairsEl.textContent = '0/8';
+      feedbackEl.textContent = 'Find every pair.';
+
+      const deck = shuffle([...EMOJIS, ...EMOJIS]);
+      grid.replaceChildren(...deck.map((emoji) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'mcard';
+        card.dataset.emoji = emoji;
+        card.setAttribute('aria-label', 'Hidden card');
+        card.innerHTML = '<span class="back" aria-hidden="true">?</span><span class="face" aria-hidden="true">' + emoji + '</span>';
+        card.addEventListener('click', () => flip(card));
+        return card;
+      }));
+    }
+
+    function flip(card) {
+      if (lock || card.classList.contains('open') || card.classList.contains('matched')) return;
+      card.classList.add('open');
+
+      if (!first) {
+        first = card;
+        return;
+      }
+
+      moves += 1;
+      movesEl.textContent = moves;
+
+      if (first.dataset.emoji === card.dataset.emoji) {
+        first.classList.add('matched');
+        card.classList.add('matched');
+        first = null;
+        pairs += 1;
+        pairsEl.textContent = pairs + '/8';
+        feedbackEl.textContent = pairs === 8 ? 'All pairs found!' : 'Match!';
+        if (pairs === 8) win();
+        return;
+      }
+
+      lock = true;
+      const previous = first;
+      first = null;
+      feedbackEl.textContent = 'No match — try again.';
+      setTimeout(() => {
+        previous.classList.remove('open');
+        card.classList.remove('open');
+        lock = false;
+      }, 700);
+    }
+
+    function win() {
+      ovTitle.textContent = '🦊 All matched!';
+      ovText.textContent = 'You cleared the lab in ' + moves + ' moves.';
+      startBtn.textContent = '↻ Play again';
+      setTimeout(() => { overlay.hidden = false; }, 500);
+    }
+
+    function start() {
+      build();
+      overlay.hidden = true;
+    }
+
+    startBtn.addEventListener('click', start);
+    build();
   </script>
 </body>
 </html>

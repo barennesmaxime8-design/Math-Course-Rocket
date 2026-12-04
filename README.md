@@ -1,18 +1,18 @@
 # ROCKET UNBLOCKED classes
 
-A static unblocked-games hub: a home page with four "classes" and one player page per class that loads the game full-size in the browser.
+A static unblocked-games hub: a home page with four "classes", and one self-contained, touch-friendly game per class. No iframes, no external game sites, no build step.
 
 ## Pages
 
-| File | What it is |
+| File | Game |
 | --- | --- |
 | `index.html` | Hub with the four class cards and the rickroll easter egg |
-| `duck-math.html` | Duck Math player page |
-| `lion-geometry.html` | Lion Geometry player page |
-| `fox-science.html` | Fox Science player page |
-| `wolf-algebra.html` | Wolf Algebra player page |
+| `duck-math.html` | Duck Math — 45-second arithmetic sprint |
+| `lion-geometry.html` | Lion Geometry — endless jump-over-the-triangles runner |
+| `fox-science.html` | Fox Science — 4×4 memory match |
+| `wolf-algebra.html` | Wolf Algebra — solve for x with three lives |
 
-Each player page loads its game in a full-height iframe and offers **New tab** and **Fullscreen** buttons. `styles.css` holds every style for both the hub and the player pages.
+`styles.css` holds the hub and player styling; `games.css` holds the shared game shell (top bar, HUD, answer buttons, overlays, memory cards).
 
 ## Fonts
 
@@ -28,4 +28,4 @@ Then open <http://localhost:8000>. No build step, no package manager, no depende
 
 ## Notes
 
-The games are third-party sites loaded in an iframe — the same URLs the original Google Site embedded. If one of them is unreachable, the player page shows the browser's error inside the frame and the **New tab** button opens the game directly.
+Every game is plain HTML/CSS/JavaScript in the page itself, with keyboard and touch controls, so it works on desktop, iPad and phones — including offline, since nothing is loaded from a third party.

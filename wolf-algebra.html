@@ -2,30 +2,126 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b16">
   <title>Wolf Algebra — ROCKET UNBLOCKED</title>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="games.css">
 </head>
-<body class="player-page">
-  <header class="playbar">
+<body class="game-page">
+  <header class="gbar">
     <a class="back" href="./">← All classes</a>
-    <div class="play-title"><span class="emoji" aria-hidden="true">🐺</span><h1>Wolf Algebra</h1></div>
-    <div class="play-actions">
-      <a class="ghost" href="https://ptaii-cmra7vlq.manus.game/" target="_blank" rel="noopener">New tab <span class="label">↗</span></a>
-      <button class="ghost" type="button" data-full>⛶ <span class="label">Fullscreen</span></button>
-    </div>
+    <h1><span aria-hidden="true">🐺</span> Wolf Algebra</h1>
+    <div class="hud"><span>Score <b id="score">0</b></span><span id="lives" class="hearts">❤❤❤</span></div>
   </header>
-  <main class="stage">
-    <iframe src="https://ptaii-cmra7vlq.manus.game/" title="Wolf Algebra game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
-    <p class="stage-note">Wolf Algebra · keyboard, mouse or touch</p>
+
+  <main class="board">
+    <div class="panel">
+      <p class="q-label">Solve for x</p>
+      <p class="question" id="question">3x + 5 = 20</p>
+      <div class="answers" id="answers"></div>
+      <p class="feedback" id="feedback" aria-live="polite">Pick the value of x. Three wrong answers ends the run.</p>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <p class="big">🐺 Wolf Algebra</p>
+        <p id="ov-text">Find x before the pack runs out of patience. Three lives, endless equations.</p>
+        <button class="btn-primary" id="start" type="button">▶ Start</button>
+      </div>
+    </div>
   </main>
+
   <script>
-    document.querySelector('[data-full]').addEventListener('click', () => {
-      const frame = document.querySelector('.stage iframe');
-      frame.requestFullscreen?.().catch(() => {});
-    });
+    const scoreEl = document.querySelector('#score');
+    const livesEl = document.querySelector('#lives');
+    const questionEl = document.querySelector('#question');
+    const answersEl = document.querySelector('#answers');
+    const feedbackEl = document.querySelector('#feedback');
+    const overlay = document.querySelector('#overlay');
+    const ovText = document.querySelector('#ov-text');
+    const startBtn = document.querySelector('#start');
+
+    let score = 0;
+    let lives = 3;
+    let answer = 0;
+    let playing = false;
+
+    function drawLives() {
+      livesEl.textContent = '❤'.repeat(lives) + '·'.repeat(3 - lives);
+    }
+
+    function makeQuestion() {
+      const a = 2 + Math.floor(Math.random() * 5);
+      const x = 1 + Math.floor(Math.random() * 9);
+      const b = Math.floor(Math.random() * 13);
+      const c = a * x + b;
+
+      answer = x;
+      questionEl.textContent = b === 0 ? a + 'x = ' + c : a + 'x + ' + b + ' = ' + c;
+
+      const choices = new Set([x]);
+      while (choices.size < 3) {
+        const value = x + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 4));
+        if (value >= 0) choices.add(value);
+      }
+
+      const shuffled = [...choices].sort(() => Math.random() - 0.5);
+      answersEl.replaceChildren(...shuffled.map((value) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'answer';
+        button.textContent = 'x = ' + value;
+        button.addEventListener('click', () => pick(button, value));
+        return button;
+      }));
+    }
+
+    function pick(button, value) {
+      if (!playing) return;
+
+      if (value === answer) {
+        score += 10;
+        scoreEl.textContent = score;
+        feedbackEl.textContent = 'Correct! +10 points.';
+        makeQuestion();
+        return;
+      }
+
+      lives -= 1;
+      drawLives();
+      button.classList.add('bad');
+      setTimeout(() => button.classList.remove('bad'), 350);
+
+      if (lives <= 0) {
+        end();
+        return;
+      }
+      feedbackEl.textContent = 'Wrong — ' + lives + ' live' + (lives === 1 ? '' : 's') + ' left.';
+    }
+
+    function end() {
+      playing = false;
+      overlay.hidden = false;
+      overlay.querySelector('.big').textContent = 'Out of lives';
+      ovText.textContent = 'You scored ' + score + ' point' + (score === 1 ? '' : 's') + '.';
+      startBtn.textContent = '↻ Play again';
+    }
+
+    function start() {
+      score = 0;
+      lives = 3;
+      playing = true;
+      scoreEl.textContent = '0';
+      drawLives();
+      feedbackEl.textContent = 'Pick the value of x.';
+      overlay.hidden = true;
+      makeQuestion();
+    }
+
+    startBtn.addEventListener('click', start);
+    drawLives();
   </script>
 </body>
 </html>

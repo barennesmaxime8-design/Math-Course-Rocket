@@ -2,30 +2,182 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b16">
   <title>Lion Geometry — ROCKET UNBLOCKED</title>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="games.css">
 </head>
-<body class="player-page">
-  <header class="playbar">
+<body class="game-page">
+  <header class="gbar">
     <a class="back" href="./">← All classes</a>
-    <div class="play-title"><span class="emoji" aria-hidden="true">🦁</span><h1>Lion Geometry</h1></div>
-    <div class="play-actions">
-      <a class="ghost" href="https://freewebgames.io/" target="_blank" rel="noopener">New tab <span class="label">↗</span></a>
-      <button class="ghost" type="button" data-full>⛶ <span class="label">Fullscreen</span></button>
-    </div>
+    <h1><span aria-hidden="true">🦁</span> Lion Geometry</h1>
+    <div class="hud"><span>Score <b id="score">0</b></span></div>
   </header>
-  <main class="stage">
-    <iframe src="https://freewebgames.io/" title="Lion Geometry game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
-    <p class="stage-note">Lion Geometry · keyboard, mouse or touch</p>
+
+  <main class="board">
+    <canvas id="c" width="720" height="360" aria-label="Lion jumping over triangles"></canvas>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <p class="big" id="ov-title">🦁 Lion Geometry</p>
+        <p id="ov-text">Tap the screen (or press space) to jump over the triangles. One hit and the run is over.</p>
+        <button class="btn-primary" id="start" type="button">▶ Start</button>
+      </div>
+    </div>
   </main>
+
   <script>
-    document.querySelector('[data-full]').addEventListener('click', () => {
-      const frame = document.querySelector('.stage iframe');
-      frame.requestFullscreen?.().catch(() => {});
+    const canvas = document.querySelector('#c');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.querySelector('#score');
+    const overlay = document.querySelector('#overlay');
+    const ovTitle = document.querySelector('#ov-title');
+    const ovText = document.querySelector('#ov-text');
+    const startBtn = document.querySelector('#start');
+
+    const W = 720;
+    const H = 360;
+    const GROUND = H - 56;
+    const lion = { x: 120, y: GROUND - 46, w: 46, h: 46, vy: 0, onGround: true };
+
+    let spikes = [];
+    let speed = 5.2;
+    let score = 0;
+    let playing = false;
+    let frame = 0;
+    let spawnIn = 40;
+
+    function reset() {
+      lion.y = GROUND - lion.h;
+      lion.vy = 0;
+      lion.onGround = true;
+      spikes = [];
+      speed = 5.2;
+      score = 0;
+      spawnIn = 40;
+      scoreEl.textContent = '0';
+    }
+
+    function jump() {
+      if (!playing || !lion.onGround) return;
+      lion.vy = -12.6;
+      lion.onGround = false;
+    }
+
+    function spawnSpike() {
+      spikes.push({
+        x: W + 20,
+        w: 24 + Math.random() * 14,
+        h: 30 + Math.random() * 30
+      });
+      spawnIn = Math.max(42, 86 - speed * 4.2);
+    }
+
+    function tick() {
+      lion.vy += 0.62;
+      lion.y += lion.vy;
+      if (lion.y >= GROUND - lion.h) {
+        lion.y = GROUND - lion.h;
+        lion.vy = 0;
+        lion.onGround = true;
+      }
+
+      spawnIn -= 1;
+      if (spawnIn <= 0) spawnSpike();
+
+      for (const spike of spikes) spike.x -= speed;
+      spikes = spikes.filter((spike) => spike.x + spike.w > -30);
+
+      for (const spike of spikes) {
+        const hit = lion.x + lion.w - 8 > spike.x &&
+                    lion.x + 8 < spike.x + spike.w &&
+                    lion.y + lion.h > GROUND - spike.h;
+        if (hit) { gameOver(); return; }
+      }
+
+      score += 0.12;
+      speed = Math.min(11.5, 5.2 + score * 0.02);
+      scoreEl.textContent = Math.floor(score);
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function draw() {
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#0b1020');
+      sky.addColorStop(1, '#1a2238');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = 'rgba(255,255,255,.14)';
+      for (let i = 0; i < 26; i += 1) {
+        ctx.fillRect((i * 97) % W, (i * 53) % 180, 2, 2);
+      }
+
+      ctx.fillStyle = '#141c31';
+      ctx.fillRect(0, GROUND, W, H - GROUND);
+      ctx.strokeStyle = '#3a4a74';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND);
+      ctx.lineTo(W, GROUND);
+      ctx.stroke();
+
+      for (const spike of spikes) {
+        ctx.fillStyle = '#ff8a3d';
+        ctx.beginPath();
+        ctx.moveTo(spike.x, GROUND);
+        ctx.lineTo(spike.x + spike.w / 2, GROUND - spike.h);
+        ctx.lineTo(spike.x + spike.w, GROUND);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#ffb43a';
+      ctx.beginPath();
+      ctx.arc(lion.x + lion.w / 2, lion.y + lion.h / 2, lion.w / 2 + 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(lion.x, lion.y, lion.w, lion.h);
+
+      ctx.fillStyle = '#3b1d0a';
+      ctx.fillRect(lion.x + 11, lion.y + 16, 5, 5);
+      ctx.fillRect(lion.x + 30, lion.y + 16, 5, 5);
+      ctx.fillRect(lion.x + 17, lion.y + 30, 12, 4);
+    }
+
+    function gameOver() {
+      playing = false;
+      cancelAnimationFrame(frame);
+      ovTitle.textContent = 'Run over!';
+      ovText.textContent = 'You scored ' + Math.floor(score) + '. Dodge the triangles to go further.';
+      startBtn.textContent = '↻ Play again';
+      overlay.hidden = false;
+    }
+
+    function start() {
+      reset();
+      draw();
+      overlay.hidden = true;
+      playing = true;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(tick);
+    }
+
+    startBtn.addEventListener('click', start);
+    canvas.addEventListener('pointerdown', (event) => { event.preventDefault(); jump(); });
+    window.addEventListener('keydown', (event) => {
+      if (event.code === 'Space' || event.code === 'ArrowUp') {
+        event.preventDefault();
+        jump();
+      }
     });
+
+    reset();
+    draw();
   </script>
 </body>
 </html>
