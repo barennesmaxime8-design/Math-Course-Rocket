@@ -16,36 +16,20 @@ nav?.querySelectorAll('a').forEach((link) => {
   });
 });
 
-const filterButtons = document.querySelectorAll('.filter-button');
 const courseCards = document.querySelectorAll('.course-card');
 const searchInput = document.querySelector('#course-search');
 const noResults = document.querySelector('#no-results');
-let activeFilter = 'all';
 
 function updateCourses() {
   const query = searchInput.value.trim().toLocaleLowerCase('de');
   let visibleCount = 0;
   courseCards.forEach((card) => {
-    const matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
-    const matchesSearch = card.dataset.search.toLocaleLowerCase('de').includes(query);
-    const visible = matchesFilter && matchesSearch;
+    const visible = card.dataset.search.toLocaleLowerCase('de').includes(query);
     card.hidden = !visible;
     if (visible) visibleCount += 1;
   });
   noResults.hidden = visibleCount !== 0;
 }
-
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    activeFilter = button.dataset.filter;
-    filterButtons.forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle('active', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-    updateCourses();
-  });
-});
 searchInput?.addEventListener('input', updateCourses);
 
 const feedback = document.querySelector('#quiz-feedback');

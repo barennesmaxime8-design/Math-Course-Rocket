@@ -19,7 +19,7 @@ Das Projekt benötigt keinen Build-Schritt. In den Repository-Einstellungen unte
 ## Enthalten
 
 - Responsive, barrierebewusste Navigation
-- Spielkarten mit Suche und Kategoriefiltern
+- Spielkarten mit Suche
 - Spiele laufen in einem eingebetteten Player (iframe) — die Seite wird nie verlassen
 - Kleine interaktive Prozentrechnung-Übung
 - Reines HTML, CSS und JavaScript; keine Abhängigkeiten oder Build-Tools
