@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fox Science</title>
+<style>
+  :root{--bg:#0f2a29;--ink:#f6f3eb;--accent:#f47743;--card:rgba(255,255,255,.08)}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;gap:12px;padding:14px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  .top{display:flex;justify-content:space-between;gap:12px}
+  .label{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+  .value{margin:2px 0 0;font:700 22px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:430px;margin:0 auto;aspect-ratio:1}
+  .cell{border:0;border-radius:14px;background:var(--card);cursor:pointer;transition:background .12s ease,transform .1s ease}
+  .cell:active{transform:scale(.97)}
+  .cell.active{background:var(--accent)}
+  .cell.miss{background:#e85d3d}
+  #status{min-height:20px;margin:0;text-align:center;font-size:14px;opacity:.85}
+  .actions{display:flex;justify-content:center}
+  button.primary{font:600 15px system-ui,sans-serif;color:#183a3a;background:var(--accent);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+  button.primary:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div><p class="label">Treffer</p><p class="value" id="score">0</p></div>
+    <div><p class="label">Zeit</p><p class="value" id="time">30 s</p></div>
+  </div>
+  <div id="grid" aria-label="Reaktionsfeld mit neun Zellen"></div>
+  <p id="status" aria-live="polite">Tippe die orange Zelle, so schnell du kannst.</p>
+  <div class="actions"><button class="primary" id="restart" type="button">Neu starten</button></div>
+<script>
+const gridEl = document.getElementById('grid');
+const scoreEl = document.getElementById('score');
+const timeEl = document.getElementById('time');
+const statusEl = document.getElementById('status');
+const restartBtn = document.getElementById('restart');
+const cells = [];
+let active = -1;
+let score = 0;
+let remaining = 30;
+let running = false;
+let timer = null;
+
+for (let i = 0; i < 9; i += 1) {
+  const cell = document.createElement('button');
+  cell.type = 'button';
+  cell.className = 'cell';
+  cell.dataset.index = String(i);
+  cell.setAttribute('aria-label', 'Zelle ' + (i + 1));
+  cell.addEventListener('click', () => hit(i));
+  gridEl.appendChild(cell);
+  cells.push(cell);
+}
+
+function nextTarget() {
+  let index = Math.floor(Math.random() * 9);
+  if (index === active) index = (index + 1) % 9;
+  if (active >= 0) cells[active].classList.remove('active');
+  active = index;
+  cells[active].classList.add('active');
+}
+
+function hit(index) {
+  if (!running) return;
+  if (index === active) {
+    score += 1;
+    scoreEl.textContent = score;
+    nextTarget();
+    return;
+  }
+  const cell = cells[index];
+  cell.classList.add('miss');
+  setTimeout(() => cell.classList.remove('miss'), 160);
+}
+
+function finish() {
+  running = false;
+  clearInterval(timer);
+  cells[active]?.classList.remove('active');
+  active = -1;
+  statusEl.textContent = 'Zeit vorbei — ' + score + ' Treffer! Nochmal?';
+}
+
+function start() {
+  clearInterval(timer);
+  score = 0;
+  remaining = 30;
+  running = true;
+  scoreEl.textContent = '0';
+  timeEl.textContent = '30 s';
+  statusEl.textContent = 'Tippe die orange Zelle, so schnell du kannst.';
+  cells.forEach((cell) => cell.classList.remove('active', 'miss'));
+  nextTarget();
+  timer = setInterval(() => {
+    remaining -= 1;
+    timeEl.textContent = remaining + ' s';
+    if (remaining <= 0) finish();
+  }, 1000);
+}
+
+restartBtn.addEventListener('click', start);
+start();
+</script>
+</body>
+</html>

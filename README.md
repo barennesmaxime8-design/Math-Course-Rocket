@@ -28,3 +28,14 @@ Das Projekt benötigt keinen Build-Schritt. In den Repository-Einstellungen unte
 
 Die Karten in `index.html` tragen `data-game` (iframe-URL) und `data-game-title`.
 Ein Klick öffnet den Player; `Esc` oder das ✕ schließt ihn wieder.
+
+Alle Spiele liegen als eigenständige Dateien in `games/` und werden von derselben
+Domain geladen:
+
+- `games/duck-math.html` — Zahlen-Merge (Wischen oder Pfeiltasten)
+- `games/lion-geometry.html` — Formen-Memory
+- `games/fox-science.html` — Reaktions-Labor
+- `games/wolf-algebra.html` — Gleichungs-Quiz
+
+Weil die Spiele lokal ausgeliefert werden, blockiert kein Browser (auch Safari
+auf iPad/iPhone) das Einbetten. Es werden keine externen Portale geladen.

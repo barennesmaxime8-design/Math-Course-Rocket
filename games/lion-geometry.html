@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lion Geometry</title>
+<style>
+  :root{--bg:#0f2a29;--ink:#f6f3eb;--accent:#f47743;--card:rgba(255,255,255,.08)}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;gap:12px;padding:14px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  .top{display:flex;justify-content:space-between;gap:12px}
+  .label{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+  .value{margin:2px 0 0;font:700 22px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:430px;margin:0 auto}
+  .tile{aspect-ratio:1;border:0;border-radius:12px;background:var(--card);color:transparent;font:700 clamp(20px,7vw,34px)/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;transition:background .15s ease,color .15s ease,transform .1s ease}
+  .tile:active{transform:scale(.97)}
+  .tile.open,.tile.done{background:#88c7c4;color:#0f2a29}
+  .tile.done{background:var(--accent);color:#fff;cursor:default}
+  #status{min-height:20px;margin:0;text-align:center;font-size:14px;opacity:.85}
+  .actions{display:flex;justify-content:center}
+  button.primary{font:600 15px system-ui,sans-serif;color:#183a3a;background:var(--accent);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+  button.primary:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div><p class="label">Paare</p><p class="value" id="pairs">0 / 8</p></div>
+    <div><p class="label">Züge</p><p class="value" id="moves">0</p></div>
+  </div>
+  <div id="grid" aria-label="Memory-Feld mit Formen"></div>
+  <p id="status" aria-live="polite">Tippe zwei Karten mit derselben Form.</p>
+  <div class="actions"><button class="primary" id="restart" type="button">Neu mischen</button></div>
+<script>
+const shapes = ['▲', '●', '■', '◆', '★', '✚', '⬟', '⬢'];
+const gridEl = document.getElementById('grid');
+const pairsEl = document.getElementById('pairs');
+const movesEl = document.getElementById('moves');
+const statusEl = document.getElementById('status');
+const restartBtn = document.getElementById('restart');
+const tiles = [];
+let deck = [];
+let first = null;
+let lock = false;
+let moves = 0;
+let found = 0;
+
+for (let i = 0; i < 16; i += 1) {
+  const tile = document.createElement('button');
+  tile.type = 'button';
+  tile.className = 'tile';
+  tile.dataset.index = String(i);
+  tile.setAttribute('aria-label', 'Karte ' + (i + 1));
+  tile.addEventListener('click', () => flip(i));
+  gridEl.appendChild(tile);
+  tiles.push(tile);
+}
+
+function flip(index) {
+  if (lock || !deck.length) return;
+  const tile = tiles[index];
+  if (tile.classList.contains('open') || tile.classList.contains('done')) return;
+  tile.classList.add('open');
+  tile.textContent = deck[index];
+  if (first === null) {
+    first = index;
+    return;
+  }
+  moves += 1;
+  movesEl.textContent = moves;
+  if (deck[first] === deck[index]) {
+    tiles[first].classList.add('done');
+    tile.classList.add('done');
+    first = null;
+    found += 1;
+    pairsEl.textContent = found + ' / 8';
+    if (found === 8) statusEl.textContent = 'Alle Paare gefunden — in ' + moves + ' Zügen!';
+    return;
+  }
+  lock = true;
+  const previous = first;
+  first = null;
+  setTimeout(() => {
+    [previous, index].forEach((i) => {
+      tiles[i].classList.remove('open');
+      tiles[i].textContent = '';
+    });
+    lock = false;
+  }, 700);
+}
+
+function newGame() {
+  deck = shapes.concat(shapes).sort(() => Math.random() - 0.5);
+  first = null;
+  lock = false;
+  moves = 0;
+  found = 0;
+  movesEl.textContent = '0';
+  pairsEl.textContent = '0 / 8';
+  statusEl.textContent = 'Tippe zwei Karten mit derselben Form.';
+  tiles.forEach((tile) => {
+    tile.className = 'tile';
+    tile.textContent = '';
+  });
+}
+
+restartBtn.addEventListener('click', newGame);
+newGame();
+</script>
+</body>
+</html>
