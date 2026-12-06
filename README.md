@@ -26,10 +26,18 @@ Das Projekt benötigt keinen Build-Schritt. In den Repository-Einstellungen unte
 
 ## Spiele
 
-Jede Karte in `index.html` verlinkt direkt auf ihr Spiel (`.card-link` mit
-`target="_blank"`). Ein Klick öffnet das Spiel in einem neuen Tab — die Seite
-selbst wird nie verlassen.
+Drei Spiele laufen im eingebetteten Player (`#game-player`), bleiben also auf der
+Seite. Sie werden dafür über den eigenen Server ausgeliefert:
 
-Die Spiele werden bewusst **nicht** eingebettet: Safari auf iPad/iPhone blockiert
-Fremdinhalte in iframes, deshalb liefen sie dort nicht. Als normaler Tab laden
-die Original-Seiten zuverlässig.
+- `/play/fox/` → Totally Science
+- `/play/lion/` → Free Web Games
+- `/play/wolf/` → PTA II
+
+Weil die Seiten dadurch von derselben Domain kommen, blockiert Safari auf
+iPad/iPhone das Einbetten nicht mehr. Die Proxy-Regeln liegen in `nginx.conf`
+(Umgebungs-Konfiguration), inklusive Umschreiben absoluter URLs und
+`proxy_hide_header` für `X-Frame-Options`.
+
+Duck Math (`https://duckmath.org/`) ist eine Single-Page-App mit absoluten
+Routen und eigener API; sie läuft nicht hinter einem Pfad-Präfix. Die Karte
+öffnet sie deshalb in einem neuen Tab.
