@@ -49,36 +49,4 @@ document.querySelectorAll('.answer-button').forEach((button) => {
   });
 });
 
-const player = document.querySelector('#game-player');
-const playerFrame = document.querySelector('#game-player-iframe');
-const playerName = document.querySelector('#game-player-name');
-const playerClose = document.querySelector('#game-player-close');
-let playerTrigger = null;
-
-function openGame(button) {
-  playerTrigger = button;
-  playerName.textContent = button.dataset.gameTitle;
-  playerFrame.title = button.dataset.gameTitle;
-  playerFrame.src = button.dataset.game;
-  player.hidden = false;
-  document.body.classList.add('player-open');
-  playerClose.focus();
-}
-
-function closeGame() {
-  if (player.hidden) return;
-  player.hidden = true;
-  playerFrame.src = 'about:blank';
-  document.body.classList.remove('player-open');
-  playerTrigger?.focus();
-}
-
-document.querySelectorAll('[data-game]').forEach((button) => {
-  button.addEventListener('click', () => openGame(button));
-});
-playerClose.addEventListener('click', closeGame);
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeGame();
-});
-
 document.querySelector('#year').textContent = new Date().getFullYear();

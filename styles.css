@@ -5,15 +5,3 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 button.card-link{width:100%;background:transparent;border:0;border-top:1px solid #193b3a24;padding:11px 0 0;color:inherit;font-family:var(--body);text-align:left;cursor:pointer}
 button.card-link:hover{color:var(--orange)}
-body.player-open{overflow:hidden}
-.game-player{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:12px;padding:14px 14px 18px;background:var(--ink)}
-.game-player[hidden]{display:none}
-.game-player-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 2px}
-.game-player-title{display:flex;align-items:center;gap:9px}
-.game-player-title h2{font:600 17px var(--serif);letter-spacing:-.4px;margin:0;color:#fff}
-.game-player-title .eyebrow-dot{background:#f4a16d}
-.game-player-close{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff40;background:transparent;color:#fff;font:14px var(--body);cursor:pointer}
-.game-player-close:hover{background:#ffffff1a}
-.game-player-frame{flex:1;min-height:0;border-radius:6px;overflow:hidden;background:#0f2a29}
-.game-player-frame iframe{width:100%;height:100%;border:0;display:block}
-@media(max-width:600px){.game-player{padding:10px 10px 14px;gap:9px}.game-player-title h2{font-size:15px}}

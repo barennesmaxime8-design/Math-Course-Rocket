@@ -20,22 +20,16 @@ Das Projekt benötigt keinen Build-Schritt. In den Repository-Einstellungen unte
 
 - Responsive, barrierebewusste Navigation
 - Spielkarten mit Suche
-- Spiele laufen in einem eingebetteten Player (iframe) — die Seite wird nie verlassen
+- Spielkarten öffnen das Spiel in einem neuen Tab — die Seite wird nie verlassen
 - Kleine interaktive Prozentrechnung-Übung
 - Reines HTML, CSS und JavaScript; keine Abhängigkeiten oder Build-Tools
 
 ## Spiele
 
-Die Karten in `index.html` tragen `data-game` (iframe-URL) und `data-game-title`.
-Ein Klick öffnet den Player; `Esc` oder das ✕ schließt ihn wieder.
+Jede Karte in `index.html` verlinkt direkt auf ihr Spiel (`.card-link` mit
+`target="_blank"`). Ein Klick öffnet das Spiel in einem neuen Tab — die Seite
+selbst wird nie verlassen.
 
-Alle Spiele liegen als eigenständige Dateien in `games/` und werden von derselben
-Domain geladen:
-
-- `games/duck-math.html` — Zahlen-Merge (Wischen oder Pfeiltasten)
-- `games/lion-geometry.html` — Formen-Memory
-- `games/fox-science.html` — Reaktions-Labor
-- `games/wolf-algebra.html` — Gleichungs-Quiz
-
-Weil die Spiele lokal ausgeliefert werden, blockiert kein Browser (auch Safari
-auf iPad/iPhone) das Einbetten. Es werden keine externen Portale geladen.
+Die Spiele werden bewusst **nicht** eingebettet: Safari auf iPad/iPhone blockiert
+Fremdinhalte in iframes, deshalb liefen sie dort nicht. Als normaler Tab laden
+die Original-Seiten zuverlässig.
