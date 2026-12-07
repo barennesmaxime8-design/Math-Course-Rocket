@@ -55,11 +55,30 @@ const playerName = document.querySelector('#game-player-name');
 const playerClose = document.querySelector('#game-player-close');
 let playerTrigger = null;
 
+// Duck Math is a full app with its own routes and API, so it cannot live behind a
+// path prefix. It gets its own port: nginx proxies port 3004 to duckmath.org, and
+// the page is served on port 3000 of the same domain, so the frame stays same-site.
+const DUCK_PROXY_PORT = '3004';
+
+function resolveGameUrl(game) {
+  if (game !== 'duck') return game;
+  const url = new URL(window.location.href);
+  if (url.hostname.startsWith('3000-')) {
+    url.hostname = DUCK_PROXY_PORT + url.hostname.slice(4);
+  } else {
+    url.port = DUCK_PROXY_PORT;
+  }
+  url.pathname = '/';
+  url.search = '';
+  url.hash = '';
+  return url.toString();
+}
+
 function openGame(button) {
   playerTrigger = button;
   playerName.textContent = button.dataset.gameTitle;
   playerFrame.title = button.dataset.gameTitle;
-  playerFrame.src = button.dataset.game;
+  playerFrame.src = resolveGameUrl(button.dataset.game);
   player.hidden = false;
   document.body.classList.add('player-open');
   playerClose.focus();
