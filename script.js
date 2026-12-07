@@ -58,9 +58,10 @@ let playerTrigger = null;
 // Duck Math is a full app with its own routes and API, so it cannot live behind a
 // path prefix. It gets its own port: nginx proxies port 3004 to duckmath.org, and
 // the page is served on port 3000 of the same domain, so the frame stays same-site.
-// Duck Math and YouTube need their own origin (absolute routes + their own API), so
-// nginx proxies them on their own ports of the same host: 3004 -> duckmath.org,
-// 3006 -> www.youtube.com.
+// Duck Math, YouTube and Crazy Games need their own origin (absolute routes + their
+// own API), so nginx proxies them on their own ports of the same host:
+// 3004 -> duckmath.org, 3006 -> www.youtube.com, 3007 -> www.crazygames.com,
+// 3008 -> www.google.com.
 function proxyOrigin(port) {
   const url = new URL(window.location.href);
   if (url.hostname.startsWith('3000-')) {
@@ -81,6 +82,16 @@ function resolveGameUrl(game) {
   }
   if (game === 'youtube') {
     const url = proxyOrigin('3006');
+    url.pathname = '/';
+    return url.toString();
+  }
+  if (game === 'crazygames') {
+    const url = proxyOrigin('3007');
+    url.pathname = '/';
+    return url.toString();
+  }
+  if (game === 'google') {
+    const url = proxyOrigin('3008');
     url.pathname = '/';
     return url.toString();
   }
