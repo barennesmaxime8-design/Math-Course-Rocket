@@ -58,20 +58,37 @@ let playerTrigger = null;
 // Duck Math is a full app with its own routes and API, so it cannot live behind a
 // path prefix. It gets its own port: nginx proxies port 3004 to duckmath.org, and
 // the page is served on port 3000 of the same domain, so the frame stays same-site.
-const DUCK_PROXY_PORT = '3004';
+// Duck Math and Poki need their own origin (absolute routes + their own API), so nginx
+// proxies them on their own ports of the same host: 3004 -> duckmath.org,
+// 3005 -> poki.com. YouTube is embedded straight from the video CDN.
+const POKI_GAME_PATH = '/en/g/little-alchemy-2';
+const YOUTUBE_EMBED = 'https://www.youtube-nocookie.com/embed/YuYSSdDKYWM?rel=0&playsinline=1';
 
-function resolveGameUrl(game) {
-  if (game !== 'duck') return game;
+function proxyOrigin(port) {
   const url = new URL(window.location.href);
   if (url.hostname.startsWith('3000-')) {
-    url.hostname = DUCK_PROXY_PORT + url.hostname.slice(4);
+    url.hostname = port + url.hostname.slice(4);
   } else {
-    url.port = DUCK_PROXY_PORT;
+    url.port = port;
   }
-  url.pathname = '/';
   url.search = '';
   url.hash = '';
-  return url.toString();
+  return url;
+}
+
+function resolveGameUrl(game) {
+  if (game === 'duck') {
+    const url = proxyOrigin('3004');
+    url.pathname = '/';
+    return url.toString();
+  }
+  if (game === 'poki') {
+    const url = proxyOrigin('3005');
+    url.pathname = POKI_GAME_PATH;
+    return url.toString();
+  }
+  if (game === 'youtube') return YOUTUBE_EMBED;
+  return game;
 }
 
 function openGame(button) {
