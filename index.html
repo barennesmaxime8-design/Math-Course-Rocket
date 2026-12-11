@@ -3,67 +3,199 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3eb">
-  <meta name="description" content="MathCourseRocket — verständliche Mathe-Lektionen, Übungen und Lernhilfen für deinen nächsten Lernschritt.">
-  <title>MathCourseRocket — Mathe hebt ab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#F9F8F3">
+  <meta name="description" content="ROCKET UNBLOCKED — ein digitales Athenäum mit vier Kursen, einem Soundtrack und keiner Ablenkung.">
+  <title>ROCKET UNBLOCKED — Kurse</title>
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
-  <header class="site-header">
-    <a class="brand" href="#start" aria-label="MathCourseRocket Startseite">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M26.8 5.2c-6.1 1-12.4 6.7-15.1 13.3l9.8 9.8c6.6-2.7 12.3-9 13.3-15.1l-8-8Z"/><circle cx="26.2" cy="13.8" r="3.2"/><path d="m11.8 18.5-5.7 1.7-1.6 6.2 8.3-2.8m9.3 9.1 1.7-5.7-3.4-3.4m-9.2 1.4c-3.8.2-5.5 2-5.7 5.7 3.8-.2 5.5-2 5.7-5.7Z"/></svg></span>
-      <span class="brand-name">MathCourse<span>Rocket</span></span>
+  <div class="top-edge" aria-hidden="true"></div>
+  <div class="progress-rule" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#start" aria-label="ROCKET UNBLOCKED — zum Anfang">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span class="brand-name">Rocket <em>Unblocked</em></span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen"><span></span><span></span></button>
-    <nav id="primary-nav" class="primary-nav" aria-label="Hauptnavigation">
-      <a href="#kurse">Kurse</a><a href="#so-gehts">So geht's</a><a href="#uebung">Mini-Übung</a>
-      <a class="nav-cta" href="#kurse">Lern los <span aria-hidden="true">↗</span></a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="#kurse">Kurse</a>
+      <a href="#resonanz">Resonanz</a>
+      <a href="#kolophon">Kolophon</a>
     </nav>
+    <a class="header-cta" href="#kurse">Session beginnen <span aria-hidden="true">↗</span></a>
   </header>
 
   <main id="main">
-    <section class="hero section-wrap" id="start">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> DEIN MATHE-LERNHUB</p>
-        <h1>Mathe verstehen.<br><span class="highlight">Durchstarten.</span></h1>
-        <p class="hero-lede">Komplizierte Themen? Machen wir einfach. Entdecke klare Erklärungen und Übungen, die dich Schritt für Schritt weiterbringen.</p>
-        <div class="hero-actions"><a class="button button-dark" href="#kurse">Kurse entdecken <span aria-hidden="true">→</span></a><a class="text-link" href="#so-gehts">Wie funktioniert's? <span aria-hidden="true">↓</span></a></div>
-        <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>+</i><i>π</i><i>√</i></span><span>Ein Schritt nach dem anderen.<br><strong>In deinem Tempo.</strong></span></div>
+    <!-- View A — The Entrance -->
+    <section class="hero" id="start">
+      <span class="hero-word" aria-hidden="true">KURSE</span>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Digitales Athenäum · Kurse 2026</p>
+          <h1>Lernen ist ein Raum,<br>den du <em>betrittst.</em></h1>
+          <div class="hero-filters" role="group" aria-label="Kurse nach Ausrichtung filtern">
+            <span class="filter-label mono">Ausrichtung</span>
+            <button class="chip is-active" type="button" data-filter="all" data-hero="true" aria-pressed="true">Alle</button>
+            <button class="chip" type="button" data-filter="logik" data-hero="true" aria-pressed="false">Logik</button>
+            <button class="chip" type="button" data-filter="theorie" data-hero="true" aria-pressed="false">Theorie</button>
+            <button class="chip" type="button" data-filter="praxis" data-hero="true" aria-pressed="false">Praxis</button>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <p class="hero-lede">Vier Kurse, eine ruhige Struktur. Kein Spiele-Feed, keine Einbettungen — nur der Stoff, ein Soundtrack und dein Tempo.</p>
+          <ul class="hero-meta mono">
+            <li><span>01 — 04</span> Vier Kurse</li>
+            <li><span>♫</span> Ein Soundtrack</li>
+            <li><span>∅</span> Kein Feed</li>
+          </ul>
+        </div>
       </div>
-      <div class="hero-art" aria-label="Illustration einer Rakete auf dem Weg durch den Weltraum">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <span class="star star-a">✳</span><span class="star star-b">✦</span><span class="star star-c">·</span>
-        <span class="planet planet-small"></span><span class="planet planet-ring"></span>
-        <div class="math-note note-top">x² + y² = ?</div><div class="math-note note-bottom">π ≈ 3,14</div>
-        <svg class="rocket-illustration" viewBox="0 0 260 300" role="img" aria-label="Orange-weiße Rakete"><defs><linearGradient id="body" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#dce8e7"/></linearGradient><linearGradient id="flame" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffc75e"/><stop offset="1" stop-color="#f47743"/></linearGradient></defs><path d="M112 202c-16 31-13 57-3 72 8-17 18-25 28-29 10 4 20 12 28 29 10-15 13-41-3-72" fill="url(#flame)"/><path d="M84 190c-27 21-38 48-31 70 17-11 38-15 58-12l5-44m60-14c27 21 38 48 31 70-17-11-38-15-58-12l-5-44" fill="#f47743"/><path d="M130 23c-30 30-47 74-47 127v54l47 28 47-28v-54c0-53-17-97-47-127Z" fill="url(#body)" stroke="#183a3a" stroke-width="4"/><path d="M130 24c-16 17-27 37-35 61h70c-8-24-19-44-35-61Z" fill="#ff9b59" stroke="#183a3a" stroke-width="4"/><circle cx="130" cy="119" r="18" fill="#88c7c4" stroke="#183a3a" stroke-width="4"/><path d="M83 171h94m-47 61v-31" fill="none" stroke="#183a3a" stroke-width="4"/><path d="m111 251 19 29 19-29" fill="#ffc75e"/></svg>
-        <div class="art-caption"><span class="caption-line"></span> READY FOR LIFTOFF</div>
+      <div class="hero-foot mono">
+        <span>Rocket Unblocked · Klassen ohne Ablenkung</span>
+        <a class="scroll-hint" href="#kurse">Scrollen <b aria-hidden="true">↓</b></a>
       </div>
-      <div class="hero-bottom"><span>DEIN WEG ZU MEHR DURCHBLICK</span><span>SCROLLEN, UM ZU ENTDECKEN <b>↓</b></span></div>
     </section>
 
-    <section class="courses section-wrap" id="kurse">
-      <div class="section-heading"><div><p class="eyebrow">DEIN NÄCHSTER SCHRITT</p><h2>Womit willst du <span>abheben?</span></h2></div><p>Wähle ein Thema und starte direkt. Du kannst jederzeit wechseln.</p></div>
-      <div class="course-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Thema suchen …" aria-label="Kurse durchsuchen"></label><div class="filter-tabs" role="group" aria-label="Kurse filtern"><button class="filter-button active" data-filter="all" aria-pressed="true">Alle Themen</button><button class="filter-button" data-filter="zahlen" aria-pressed="false">Zahlen</button><button class="filter-button" data-filter="formen" aria-pressed="false">Formen</button></div></div>
+    <!-- View B — The Curriculum Matrix -->
+    <section class="curriculum" id="kurse">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">01 — Lehrplan</p>
+          <h2>Der Lehrplan</h2>
+        </div>
+        <div class="section-tools">
+          <p class="section-note">Vier Kurse. Jeder beginnt mit einer guten Frage.</p>
+          <label class="search-field">
+            <span class="mono">Suche</span>
+            <input id="course-search" type="search" placeholder="Kurs suchen …" aria-label="Kurse durchsuchen">
+          </label>
+        </div>
+      </div>
+
       <div class="course-grid" id="course-grid">
-        <article class="course-card card-peach" data-category="zahlen" data-search="bruchrechnung brüche kürzen erweitern zahlen"><div class="card-top"><span class="course-icon icon-peach" aria-hidden="true">½</span><span class="course-number">01 / ZAHLEN</span></div><h3>Bruchrechnung</h3><p>Brüche verstehen, vergleichen und sicher rechnen — ohne Knoten im Kopf.</p><div class="card-meta"><span>4 Lektionen</span><span>Einsteiger</span></div><a href="#uebung" class="card-link" aria-label="Bruchrechnung kennenlernen">Kurs ansehen <span>↗</span></a></article>
-        <article class="course-card card-lime" data-category="zahlen" data-search="prozentrechnung prozent rabatt anteil zahlen"><div class="card-top"><span class="course-icon icon-lime" aria-hidden="true">%</span><span class="course-number">02 / ZAHLEN</span></div><h3>Prozentrechnung</h3><p>Prozent, Grundwert und Anteil: Bring die drei Größen zusammen.</p><div class="card-meta"><span>3 Lektionen</span><span>Einsteiger</span></div><a href="#uebung" class="card-link" aria-label="Prozentrechnung kennenlernen">Kurs ansehen <span>↗</span></a></article>
-        <article class="course-card card-blue" data-category="formen" data-search="geometrie flächen umfang dreiecke formen"><div class="card-top"><span class="course-icon icon-blue" aria-hidden="true">△</span><span class="course-number">03 / FORMEN</span></div><h3>Geometrie</h3><p>Formen und Flächen entdecken — mit anschaulichen Beispielen.</p><div class="card-meta"><span>5 Lektionen</span><span>Einsteiger</span></div><a href="#uebung" class="card-link" aria-label="Geometrie kennenlernen">Kurs ansehen <span>↗</span></a></article>
-        <article class="course-card card-lilac" data-category="formen" data-search="gleichungen algebra x rechnen unbekannte"><div class="card-top"><span class="course-icon icon-lilac" aria-hidden="true">x=</span><span class="course-number">04 / ALGEBRA</span></div><h3>Gleichungen</h3><p>Finde x: Löse Gleichungen systematisch, Schritt für Schritt.</p><div class="card-meta"><span>4 Lektionen</span><span>Einsteiger</span></div><a href="#uebung" class="card-link" aria-label="Gleichungen kennenlernen">Kurs ansehen <span>↗</span></a></article>
+        <article class="course-card reveal" data-category="logik" data-search="duck math rechnen kopfrechnen zahlen muster logik grundlagen">
+          <img class="course-image" src="assets/duck-math.jpg" alt="" loading="lazy">
+          <div class="course-top mono">
+            <span class="course-number">01</span>
+            <span class="course-cat">Logik</span>
+          </div>
+          <div class="course-body">
+            <p class="course-kicker mono">Grundlagen · 6 Lektionen</p>
+            <h3>Duck Math</h3>
+            <p class="course-desc">Zahlen zerlegen, Muster erkennen, sicher im Kopf rechnen — die stille Grundlage für alles Weitere.</p>
+            <button class="course-cta" type="button" data-course="duck" aria-label="Session für Duck Math beginnen">Session beginnen <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="course-card reveal" data-category="theorie" data-search="lion geometry geometrie formen flächen winkel dreiecke beweise theorie">
+          <img class="course-image" src="assets/lion-geometry.jpg" alt="" loading="lazy">
+          <div class="course-top mono">
+            <span class="course-number">02</span>
+            <span class="course-cat">Theorie</span>
+          </div>
+          <div class="course-body">
+            <p class="course-kicker mono">Geometrie · 5 Lektionen</p>
+            <h3>Lion Geometry</h3>
+            <p class="course-desc">Winkel, Flächen und Körper — vom ersten Dreieck bis zum sauber geführten Beweis.</p>
+            <button class="course-cta" type="button" data-course="lion" aria-label="Session für Lion Geometry beginnen">Session beginnen <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="course-card reveal" data-category="praxis" data-search="fox science naturwissenschaft beobachten messen experiment praxis">
+          <img class="course-image" src="assets/fox-science.jpg" alt="" loading="lazy">
+          <div class="course-top mono">
+            <span class="course-number">03</span>
+            <span class="course-cat">Praxis</span>
+          </div>
+          <div class="course-body">
+            <p class="course-kicker mono">Naturwissenschaft · 4 Lektionen</p>
+            <h3>Fox Science</h3>
+            <p class="course-desc">Beobachten, messen, erklären: wie aus einer guten Frage ein überprüfbares Experiment wird.</p>
+            <button class="course-cta" type="button" data-course="fox" aria-label="Session für Fox Science beginnen">Session beginnen <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="course-card reveal" data-category="logik" data-search="wolf algebra gleichungen terme funktionen x logik">
+          <img class="course-image" src="assets/wolf-algebra.jpg" alt="" loading="lazy">
+          <div class="course-top mono">
+            <span class="course-number">04</span>
+            <span class="course-cat">Logik</span>
+          </div>
+          <div class="course-body">
+            <p class="course-kicker mono">Algebra · 6 Lektionen</p>
+            <h3>Wolf Algebra</h3>
+            <p class="course-desc">Unbekannte sichtbar machen: Terme umformen, Gleichungen lösen, Funktionen lesen.</p>
+            <button class="course-cta" type="button" data-course="wolf" aria-label="Session für Wolf Algebra beginnen">Session beginnen <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
       </div>
-      <p class="no-results" id="no-results" hidden>Kein passendes Thema gefunden. Versuch einen anderen Suchbegriff.</p>
+
+      <p class="empty-state mono" id="empty-state" hidden>Kein Kurs in dieser Ausrichtung. Wähle „Alle“ oder einen anderen Suchbegriff.</p>
     </section>
 
-    <section class="how-it-works" id="so-gehts"><div class="section-wrap how-inner"><div class="how-intro"><p class="eyebrow">KEIN DRUCK. NUR FORTSCHRITT.</p><h2>Dein Lernflugplan</h2><p>Gute Mathe-Momente entstehen, wenn du in kleinen Schritten lernst. Genau dafür ist MathCourseRocket da.</p><a class="button button-light" href="#kurse">Ersten Kurs wählen <span aria-hidden="true">→</span></a></div><div class="steps"><article class="step"><span class="step-index">01</span><div><h3>Wähle dein Thema</h3><p>Such dir genau das aus, wobei du gerade einen Schubs brauchst.</p></div><span class="step-icon" aria-hidden="true">◎</span></article><article class="step"><span class="step-index">02</span><div><h3>Versteh's in Ruhe</h3><p>Kurze Erklärungen bringen die Idee hinter der Rechnung auf den Punkt.</p></div><span class="step-icon" aria-hidden="true">↗</span></article><article class="step"><span class="step-index">03</span><div><h3>Probier es selbst</h3><p>Übe, prüfe dein Verständnis und feiere jeden kleinen Fortschritt.</p></div><span class="step-icon" aria-hidden="true">✳</span></article></div></div></section>
+    <!-- View C — The Resonance Chamber -->
+    <section class="resonance" id="resonanz">
+      <div class="resonance-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">02 — Resonanz</p>
+            <h2>Ein Video.<br>Kein Feed.</h2>
+          </div>
+          <p class="section-note">Statt Spiel-Embeds von Duck Math, CrazyGames, Google oder fremden YouTube-Feeds: eine einzige Resonanz. Starte sie, dimme den Rest und arbeite.</p>
+        </div>
 
-    <section class="practice section-wrap" id="uebung"><div class="practice-card"><div class="practice-copy"><p class="eyebrow">KLEINER CHECK-IN</p><h2>Eine Frage zum Warmwerden.</h2><p>Du kaufst etwas für 40 €. Es gibt 25 % Rabatt. Wie viel sparst du?</p><div class="answer-options" role="group" aria-label="Wähle deine Antwort"><button class="answer-button" data-answer="wrong">5 €</button><button class="answer-button" data-answer="correct">10 €</button><button class="answer-button" data-answer="wrong">15 €</button></div><p id="quiz-feedback" class="quiz-feedback" aria-live="polite">Tipp: 25 % ist ein Viertel. Was ist ein Viertel von 40?</p></div><div class="practice-doodle" aria-hidden="true"><span class="doodle-spark">✳</span><span class="doodle-percent">25<small>%</small></span><span class="doodle-circle"></span><span class="doodle-caption">GUT GEMACHT<br>WEITER SO!</span></div></div></section>
+        <div class="cinema reveal" id="cinema">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/yLyPzaTjnMw?rel=0&amp;modestbranding=1"
+            title="UNI PAR PEACE MAN — PEACE MAN"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
 
-    <section class="final-cta section-wrap"><span class="cta-star" aria-hidden="true">✳</span><p class="eyebrow">DEIN NÄCHSTER SCHRITT WARTET</p><h2>Bereit für den<br><span>Mathe-Lift-off?</span></h2><a class="button button-dark" href="#kurse">Kurs auswählen <span aria-hidden="true">→</span></a></section>
+        <div class="cinema-bar mono">
+          <span>UNI PAR PEACE MAN · PEACE MAN — 21:9 · YouTube (nocookie)</span>
+          <button class="ghost-button" id="cinema-toggle" type="button" aria-pressed="false">Kinomodus</button>
+        </div>
+
+        <div class="note reveal">
+          <label class="note-label mono" for="sync-note">Sync-Notiz</label>
+          <textarea id="sync-note" rows="4" placeholder="Was nimmst du aus dieser Session mit? Die Notiz bleibt in diesem Browser."></textarea>
+          <div class="note-foot">
+            <span class="mono" id="note-status" aria-live="polite">Lokal gespeichert — nur in diesem Browser.</span>
+            <button class="ghost-button" id="note-print" type="button">Als PDF sichern</button>
+          </div>
+          <div class="note-print" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#start"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M26.8 5.2c-6.1 1-12.4 6.7-15.1 13.3l9.8 9.8c6.6-2.7 12.3-9 13.3-15.1l-8-8Z"/><circle cx="26.2" cy="13.8" r="3.2"/><path d="m11.8 18.5-5.7 1.7-1.6 6.2 8.3-2.8m9.3 9.1 1.7-5.7-3.4-3.4m-9.2 1.4c-3.8.2-5.5 2-5.7 5.7 3.8-.2 5.5-2 5.7-5.7Z"/></svg></span><span class="brand-name">MathCourse<span>Rocket</span></span></a><p>Mathe lernen, Schritt für Schritt.</p><a class="back-top" href="#start">Zurück nach oben ↑</a><small>© <span id="year"></span> MathCourseRocket</small></footer>
+
+  <footer class="colophon" id="kolophon">
+    <p class="colophon-mark">Rocket Unblocked</p>
+    <ul class="colophon-meta mono">
+      <li>Digitales Athenäum</li>
+      <li>Vier Kurse</li>
+      <li>Ein Soundtrack</li>
+      <li>Kein Feed</li>
+    </ul>
+    <p class="colophon-note">Keine Spiel-Embeds, keine Fremd-Feeds. Ein einziges Video: die Resonanz.</p>
+    <p class="colophon-version mono">Version 2.0 · © <span id="year"></span></p>
+  </footer>
+
+  <dialog class="syllabus" id="syllabus" aria-labelledby="syllabus-title">
+    <div class="syllabus-head">
+      <p class="syllabus-kicker mono"></p>
+      <button class="syllabus-close" type="button" aria-label="Schließen">×</button>
+    </div>
+    <h2 class="syllabus-title" id="syllabus-title"></h2>
+    <p class="syllabus-intro"></p>
+    <ol class="syllabus-list"></ol>
+    <p class="syllabus-foot mono">Lokal · ohne Einbettungen · in deinem Tempo</p>
+  </dialog>
 </body>
 </html>
