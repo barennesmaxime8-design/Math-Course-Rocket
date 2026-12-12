@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="script.js" defer></script>
+  <script src="calc.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -22,6 +23,7 @@
     </a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <a href="#kurse">Kurse</a>
+      <a href="#rechner">Rechner</a>
       <a href="#resonanz">Resonanz</a>
       <a href="#kolophon">Kolophon</a>
     </nav>
@@ -136,12 +138,64 @@
       <p class="empty-state mono" id="empty-state" hidden>Kein Kurs in dieser Ausrichtung. Wähle „Alle“ oder einen anderen Suchbegriff.</p>
     </section>
 
-    <!-- View C — The Resonance Chamber -->
+    <!-- View C — The Calculator -->
+    <section class="rechner" id="rechner">
+      <div class="rechner-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">02 — Rechner</p>
+            <h2>Rechne.<br>Still.</h2>
+          </div>
+          <p class="section-note">Ein Taschenrechner für die Übungen. Das Ergebnis erscheint mit =, gelöscht wird mit C.</p>
+        </div>
+
+        <div class="rechner-body reveal">
+          <div class="calc" role="group" aria-label="Taschenrechner">
+            <div class="calc-screen">
+              <output class="calc-display" id="calc-display" aria-live="polite">0</output>
+            </div>
+            <div class="calc-keys" id="calc-keys">
+              <button class="calc-key" type="button" data-key="C" aria-label="Alles löschen">C</button>
+              <button class="calc-key" type="button" data-key="back" aria-label="Letzte Ziffer löschen">⌫</button>
+              <button class="calc-key calc-key--op" type="button" data-key="÷" aria-label="Geteilt">÷</button>
+              <button class="calc-key calc-key--op" type="button" data-key="×" aria-label="Mal">×</button>
+              <button class="calc-key" type="button" data-key="7">7</button>
+              <button class="calc-key" type="button" data-key="8">8</button>
+              <button class="calc-key" type="button" data-key="9">9</button>
+              <button class="calc-key calc-key--op" type="button" data-key="−" aria-label="Minus">−</button>
+              <button class="calc-key" type="button" data-key="4">4</button>
+              <button class="calc-key" type="button" data-key="5">5</button>
+              <button class="calc-key" type="button" data-key="6">6</button>
+              <button class="calc-key calc-key--op" type="button" data-key="+" aria-label="Plus">+</button>
+              <button class="calc-key" type="button" data-key="1">1</button>
+              <button class="calc-key" type="button" data-key="2">2</button>
+              <button class="calc-key" type="button" data-key="3">3</button>
+              <button class="calc-key calc-key--equals" type="button" data-key="=" aria-label="Ergebnis">=</button>
+              <button class="calc-key" type="button" data-key="0">0</button>
+              <button class="calc-key" type="button" data-key="." aria-label="Komma">.</button>
+            </div>
+          </div>
+
+          <div class="calc-aside">
+            <p class="calc-aside-label mono">Tastenfeld</p>
+            <ul class="calc-hints mono">
+              <li><span>0 — 9</span> Ziffern</li>
+              <li><span>+ − × ÷</span> Rechenart</li>
+              <li><span>=</span> Ergebnis</li>
+              <li><span>C</span> Löschen</li>
+            </ul>
+            <p class="calc-note">Die Tastatur rechnet mit: Ziffern, + − * /, Enter für das Ergebnis, Escape für C.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View D — The Resonance Chamber -->
     <section class="resonance" id="resonanz">
       <div class="resonance-inner">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">02 — Resonanz</p>
+            <p class="eyebrow">03 — Resonanz</p>
             <h2>Ein Video.<br>Kein Feed.</h2>
           </div>
           <p class="section-note">Duck Math, Lion Geometry, Fox Science, Wolf Algebra laufen im Embed. Dazu die eine Resonanz — starte sie, dimme den Rest und arbeite.</p>

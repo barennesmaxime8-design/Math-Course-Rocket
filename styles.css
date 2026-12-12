@@ -748,6 +748,7 @@ a.ghost-button {
 body.cinema .site-header,
 body.cinema .hero,
 body.cinema .curriculum,
+body.cinema .rechner,
 body.cinema .colophon,
 body.cinema .resonance .section-head,
 body.cinema .note {
@@ -1006,6 +1007,7 @@ body.cinema .note {
   .site-header,
   .hero,
   .curriculum,
+  .rechner,
   .resonance .section-head,
   .cinema,
   .cinema-bar,
@@ -1144,4 +1146,283 @@ body.cinema .note {
 .embed-fallback p {
   color: rgba(244, 241, 232, 0.75);
   line-height: 1.6;
+}
+
+/* View C — Rechner -------------------------------------------------------- */
+
+.rechner {
+  padding: clamp(64px, 9vw, 130px) var(--gutter);
+  border-top: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+
+.rechner-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.rechner-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.calc {
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  box-shadow: 0 30px 60px -48px rgba(15, 17, 16, 0.55);
+}
+
+.calc-screen {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 92px;
+  padding: 16px 20px;
+  background: var(--ink);
+  color: var(--bone);
+  overflow: hidden;
+}
+
+.calc-display {
+  max-width: 100%;
+  font-family: var(--mono);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.calc-display::-webkit-scrollbar {
+  display: none;
+}
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    "clear back div mul"
+    "seven eight nine sub"
+    "four five six add"
+    "one two three eq"
+    "zero zero dot eq";
+  gap: 1px;
+  border-top: 1px solid var(--line);
+  background: var(--line);
+}
+
+.calc-key {
+  padding: clamp(14px, 3vw, 20px) 0;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  transition: background 0.2s, color 0.2s;
+}
+
+.calc-key:hover {
+  background: var(--paper-deep);
+}
+
+.calc-key:active {
+  background: var(--amber-soft);
+  color: var(--ink);
+}
+
+.calc-key--op {
+  color: var(--stone);
+}
+
+.calc-key--equals {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.calc-key--equals:hover {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.calc-key[data-key="C"] {
+  grid-area: clear;
+}
+
+.calc-key[data-key="back"] {
+  grid-area: back;
+}
+
+.calc-key[data-key="÷"] {
+  grid-area: div;
+}
+
+.calc-key[data-key="×"] {
+  grid-area: mul;
+}
+
+.calc-key[data-key="7"] {
+  grid-area: seven;
+}
+
+.calc-key[data-key="8"] {
+  grid-area: eight;
+}
+
+.calc-key[data-key="9"] {
+  grid-area: nine;
+}
+
+.calc-key[data-key="−"] {
+  grid-area: sub;
+}
+
+.calc-key[data-key="4"] {
+  grid-area: four;
+}
+
+.calc-key[data-key="5"] {
+  grid-area: five;
+}
+
+.calc-key[data-key="6"] {
+  grid-area: six;
+}
+
+.calc-key[data-key="+"] {
+  grid-area: add;
+}
+
+.calc-key[data-key="1"] {
+  grid-area: one;
+}
+
+.calc-key[data-key="2"] {
+  grid-area: two;
+}
+
+.calc-key[data-key="3"] {
+  grid-area: three;
+}
+
+.calc-key[data-key="="] {
+  grid-area: eq;
+}
+
+.calc-key[data-key="0"] {
+  grid-area: zero;
+}
+
+.calc-key[data-key="."] {
+  grid-area: dot;
+}
+
+.calc-aside {
+  padding-top: 6px;
+}
+
+.calc-aside-label {
+  color: var(--stone);
+}
+
+.calc-hints {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--stone);
+}
+
+.calc-hints li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.calc-hints span {
+  min-width: 86px;
+  color: var(--ink);
+}
+
+.calc-note {
+  max-width: 40ch;
+  margin-top: 22px;
+  color: var(--stone);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .rechner-body {
+    grid-template-columns: 1fr;
+  }
+
+  .calc {
+    width: min(420px, 100%);
+  }
+}
+
+/* Kabinett — die Resonanz hinter dem Code -------------------------------- */
+
+.kabinett-stage {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: clamp(24px, 6vw, 64px);
+  background: var(--ink);
+}
+
+.kabinett-lock {
+  width: min(46ch, 100%);
+}
+
+.kabinett-lock h1 {
+  margin-top: 14px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1;
+}
+
+.kabinett-lock p {
+  margin-top: 12px;
+  color: rgba(244, 241, 232, 0.7);
+}
+
+.kabinett-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.kabinett-form input {
+  width: 148px;
+  padding: 10px 12px;
+  border: 1px solid rgba(244, 241, 232, 0.3);
+  background: transparent;
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+.kabinett-form input:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+
+.kabinett-error {
+  margin-top: 14px;
+  color: var(--amber-soft);
+}
+
+.kabinett-player {
+  width: min(1200px, 100%);
+}
+
+.kabinett-cinema {
+  margin-top: 0;
 }
