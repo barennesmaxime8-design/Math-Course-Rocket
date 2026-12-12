@@ -122,37 +122,6 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && document.body.classList.contains('cinema')) setCinema(false);
 });
 
-/* Sync-note: local only, printable as a clean sheet. */
-const NOTE_KEY = 'rocket-unblocked:sync-note';
-const note = document.querySelector('#sync-note');
-const noteStatus = document.querySelector('#note-status');
-const notePrint = document.querySelector('.note-print');
-
-if (note) {
-  try {
-    const saved = localStorage.getItem(NOTE_KEY);
-    if (saved) note.value = saved;
-  } catch (error) {
-    /* Storage can be unavailable; the note still works in memory. */
-  }
-
-  note.addEventListener('input', () => {
-    try {
-      localStorage.setItem(NOTE_KEY, note.value);
-      if (noteStatus) noteStatus.textContent = 'Lokal gespeichert — nur in diesem Browser.';
-    } catch (error) {
-      if (noteStatus) noteStatus.textContent = 'Speichern nicht möglich — die Notiz bleibt offen.';
-    }
-  });
-}
-
-document.querySelector('#note-print')?.addEventListener('click', () => {
-  if (notePrint) {
-    notePrint.textContent = note?.value.trim() || 'Noch keine Notiz — die Seite bleibt still.';
-  }
-  window.print();
-});
-
 /* Reveal on scroll. */
 const revealItems = document.querySelectorAll('.reveal');
 if (!reducedMotion && 'IntersectionObserver' in window) {

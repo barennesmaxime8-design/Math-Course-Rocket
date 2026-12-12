@@ -56,3 +56,34 @@ form?.addEventListener('submit', (event) => {
     input?.select();
   }
 });
+
+/* Sync-Notiz: lokal, als PDF druckbar. */
+const NOTE_KEY = 'rocket-unblocked:sync-note';
+const note = document.querySelector('#sync-note');
+const noteStatus = document.querySelector('#note-status');
+const notePrint = document.querySelector('.note-print');
+
+if (note) {
+  try {
+    const saved = localStorage.getItem(NOTE_KEY);
+    if (saved) note.value = saved;
+  } catch (error) {
+    /* Speicher kann fehlen; die Notiz bleibt im Feld. */
+  }
+
+  note.addEventListener('input', () => {
+    try {
+      localStorage.setItem(NOTE_KEY, note.value);
+      if (noteStatus) noteStatus.textContent = 'Lokal gespeichert — nur in diesem Browser.';
+    } catch (error) {
+      if (noteStatus) noteStatus.textContent = 'Speichern nicht möglich — die Notiz bleibt offen.';
+    }
+  });
+}
+
+document.querySelector('#note-print')?.addEventListener('click', () => {
+  if (notePrint) {
+    notePrint.textContent = note?.value.trim() || 'Noch keine Notiz — die Seite bleibt still.';
+  }
+  window.print();
+});
