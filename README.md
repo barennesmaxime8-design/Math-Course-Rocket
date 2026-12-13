@@ -1,24 +1,27 @@
-# MathCourseRocket
+# Calc0309
 
-Eine responsive, statische Startseite für MathCourseRocket — neu gestaltet als deutschsprachiger Mathe-Lernhub.
+Eine statische Rechner-App (HTML, CSS, JavaScript — keine Abhängigkeiten, kein Build-Schritt).
+
+## Enthalten
+
+- Rechner mit Tastaturbedienung (Ziffern, `+ − × ÷`, `%`, `C`, `⌫`, `=`; Enter rechnet, Escape löscht)
+- Eigenständiger Ausdrucks-Parser statt freiem `eval`
+- Easter Egg: `0309` eintippen und `=` drücken — der „geheime Schrank“ öffnet sich und bettet
+  das Spiel <https://ptaii-cmra7vlq.manus.game/> und das Video
+  <https://www.youtube.com/watch?v=yLyPzaTjnMw> als iframes ein. Die iframes werden erst beim
+  Aufdecken geladen und beim Schließen wieder entladen.
 
 ## Lokal ansehen
 
-Öffne `index.html` direkt im Browser oder starte einen lokalen HTTP-Server im Repository-Ordner:
+`index.html` direkt im Browser öffnen oder einen statischen Server im Repository-Ordner starten:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Dann besuche <http://localhost:8000>.
+Dann <http://localhost:8000> besuchen.
 
 ## GitHub Pages
 
-Das Projekt benötigt keinen Build-Schritt. In den Repository-Einstellungen unter **Pages** kann `main` als Quelle und `/ (root)` als Ordner gewählt werden. Danach wird `index.html` als Website ausgeliefert.
-
-## Enthalten
-
-- Responsive, barrierebewusste Navigation
-- Kurskarten mit Suche und Themenfiltern
-- Kleine interaktive Prozentrechnung-Übung
-- Reines HTML, CSS und JavaScript; keine Abhängigkeiten oder Build-Tools
+Kein Build nötig: In den Repository-Einstellungen unter **Pages** `main` als Quelle und `/ (root)`
+als Ordner wählen.
